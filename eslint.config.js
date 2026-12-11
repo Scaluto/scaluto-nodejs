@@ -4,7 +4,7 @@ import prettierConfig from 'eslint-config-prettier';
 
 export default [
   {
-    ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'src/generated/**'],
+    ignores: ['dist/**', 'coverage/**', 'node_modules/**', 'src/generated/**', 'test/compat/**'],
   },
   {
     files: ['src/**/*.ts', 'test/**/*.ts', 'scripts/**/*.ts'],

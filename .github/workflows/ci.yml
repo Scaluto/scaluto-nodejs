@@ -39,3 +39,6 @@ jobs:
 
       - name: Spec sync check
         run: npm run spec:sync-check
+
+      - name: CJS / ESM / TypeScript packaging compatibility
+        run: npm run test:compat

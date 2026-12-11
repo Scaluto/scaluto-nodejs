@@ -67,6 +67,26 @@ pnpm add scaluto
 yarn add scaluto
 ```
 
+The package ships both an ESM and a CommonJS build plus TypeScript declarations, so it works as-is with either `"type": "module"` or the CommonJS default — no config changes needed in your project.
+
+**ES Modules:**
+
+```js
+import Scaluto from 'scaluto';
+
+const client = new Scaluto({ apiKey: process.env.SCALUTO_API_KEY });
+```
+
+**CommonJS:**
+
+```js
+const Scaluto = require('scaluto');
+
+const client = new Scaluto({ apiKey: process.env.SCALUTO_API_KEY });
+```
+
+**TypeScript:** the same `import Scaluto from 'scaluto'` form works, with full type inference for constructor options, method parameters and response shapes (see [TypeScript](#typescript) below).
+
 ## Authentication
 
 Create an API key under **API keys** in the Scaluto app. A key belongs to one workspace and, unless restricted, can call everything this SDK exposes for that workspace — keep it on your server, never in client-side code.

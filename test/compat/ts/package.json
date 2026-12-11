@@ -1,0 +1,8 @@
+{
+  "name": "scaluto-compat-ts",
+  "private": true,
+  "version": "0.0.0",
+  "devDependencies": {
+    "typescript": "^5.5.0"
+  }
+}
