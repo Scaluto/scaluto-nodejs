@@ -54,7 +54,7 @@ console.log(render.url); // https://api.scaluto.com/v1/files/...
 
 ## Requirements
 
-- Node.js **18 or later** (the SDK uses the global `fetch`, `FormData`, `Headers` and `AbortController` that Node provides from v18 onward — no HTTP client dependency is installed).
+- Node.js **22 or later** (the SDK itself only needs the global `fetch`, `FormData`, `Headers` and `AbortController` that Node has provided since v18 — no HTTP client dependency is installed — but this is the oldest version this package is tested and published against).
 - Works in both ESM (`import`) and CommonJS (`require`) projects.
 
 ## Installation

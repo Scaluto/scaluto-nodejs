@@ -45,7 +45,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
     "build": "npm run clean && npm run build:esm && npm run build:cjs && node scripts/fixup-cjs.js",
