@@ -10,7 +10,7 @@ cd scaluto-nodejs
 npm install
 ```
 
-Requires Node.js 18 or later.
+The published package supports Node.js 18+, but running `npm test` locally requires Node.js **22 or later** — vitest 5.x itself won't start on older versions. CI reflects this split: lint/typecheck/unit tests run on Node 22/24, while a separate `compat` job builds, packs, and installs the real tarball on Node 18/20/22/24 to verify it still works for consumers on 18+.
 
 ## Project layout
 

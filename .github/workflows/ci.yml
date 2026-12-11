@@ -9,12 +9,17 @@ permissions:
   contents: read
 
 jobs:
+  # Lint, typecheck and unit tests. Pinned to Node 22/24 because vitest 5.x
+  # (our test runner, a devDependency) itself requires Node ^22.12.0 || ^24.0.0
+  # || >=26.0.0 to even start — that's a constraint of our tooling, not of the
+  # published SDK, whose actual minimum supported Node version is 18 (see the
+  # `compat` job below, and `engines` in package.json).
   test:
     name: Node ${{ matrix.node-version }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: ['18', '20', '22']
+        node-version: ['22', '24']
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +44,26 @@ jobs:
 
       - name: Spec sync check
         run: npm run spec:sync-check
+
+  # Proves the actual published artifact (built, packed, installed from the
+  # tarball) works for consumers on every Node version this package claims to
+  # support (engines.node in package.json). Uses only plain `node`/`tsc`, not
+  # vitest, so it isn't limited by the `test` job's tooling-only Node floor.
+  compat:
+    name: Compat (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ['18', '20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+
+      - run: npm ci
 
       - name: CJS / ESM / TypeScript packaging compatibility
         run: npm run test:compat
